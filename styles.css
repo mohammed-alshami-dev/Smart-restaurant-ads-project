@@ -63,7 +63,7 @@ body.screen{cursor:none;user-select:none}
 .photo-box{position:absolute;inset:0;z-index:1;overflow:hidden}
 .tray,.frame{position:absolute;inset:0;padding:0;border-radius:0;background:none;box-shadow:none}
 .tray::after{display:none}
-.photo{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.01);filter:saturate(1.12) contrast(1.05)}
+.photo{display:block;width:100%;height:100%;object-fit:contain;transform:scale(1)}
 .ring,.giant{display:none}
 .amb{display:none}
 /* صور عمودية أو مربعة: نعرضها كاملة بحجم الشاشة، وتمتد بخلفية مغبّشة منها */
@@ -155,7 +155,7 @@ body.screen{cursor:none;user-select:none}
 .slide.show .giant{animation:drift calc(var(--dur,8s) + 2s) linear both}
 @keyframes pop{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
 @keyframes turn{from{transform:rotate(0)}to{transform:rotate(calc(var(--fx)*5deg))}}
-@keyframes kb{from{transform:scale(1.01)}to{transform:scale(1.06)}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.045)}}
 @keyframes rise{from{opacity:0;transform:translateY(calc(var(--u)*2.6))}to{opacity:1;transform:none}}
 @keyframes stamp{from{opacity:0;transform:scale(2.4) rotate(calc(var(--rot) + 16deg))}to{opacity:1;transform:scale(1) rotate(var(--rot))}}
 @keyframes drift{from{transform:translate(-50%,-50%) translateX(calc(var(--fx)*calc(var(--u)*-2)))}to{transform:translate(-50%,-50%) translateX(calc(var(--fx)*calc(var(--u)*2)))}}
@@ -238,31 +238,31 @@ body.screen{cursor:none;user-select:none}
 .slide.show .photo-box{animation-duration:.6s}
 @media (prefers-reduced-motion:reduce){.photo{will-change:auto}}
 
-/* ===== شاشة عريضة: الصورة بملء الشاشة والكلام موزّع على أطرافها ===== */
+/* ===== الصورة كاملة بدون قص: تتناسب مع أي شاشة، والفراغ بخلفية مغبّشة منها ===== */
+#stage .slide .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;margin:0}
+#stage .slide .amb{display:block;position:absolute;left:-6%;top:-6%;width:112%;height:112%;object-fit:cover;filter:blur(calc(var(--u)*2.4)) saturate(1.25) brightness(.6)}
+#stage .slide .vig,#stage .slide.flip .vig{background:linear-gradient(180deg,rgba(8,4,2,.5) 0,transparent 20%),linear-gradient(0deg,rgba(8,4,2,.55) 0,transparent 24%)}
+
 @media (orientation:landscape){
-  #stage .slide .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:none;mask-image:none;margin:0}
-  #stage .slide .amb{display:none}
-  #stage .slide .vig,#stage .slide.flip .vig{background:
-    linear-gradient(180deg,rgba(8,4,2,.72) 0,rgba(8,4,2,.35) 22%,transparent 40%),
-    linear-gradient(0deg,rgba(8,4,2,.92) 0,rgba(8,4,2,.7) 24%,rgba(8,4,2,.2) 46%,transparent 62%)}
-  #stage .slide .copy{left:var(--cl);right:auto;top:var(--ct);width:calc(var(--u)*100);height:calc(var(--u)*56.25);display:block}
-  #stage .slide .badge{position:absolute;top:calc(var(--u)*7.4);left:0;right:0;justify-content:center;font-size:calc(var(--u)*2.4)}
-  #stage .slide .badge::after{content:"";width:calc(var(--u)*4);height:calc(var(--u)*.2);background:var(--hl);border-radius:calc(var(--u)*9)}
-  #stage .slide .hook{position:absolute;top:calc(var(--u)*9.6);left:calc(var(--u)*4);right:calc(var(--u)*4);text-align:center;font-size:calc(var(--u)*9.4);line-height:1.2;margin:0;text-shadow:0 calc(var(--u)*.2) calc(var(--u)*.9) rgba(0,0,0,.75)}
-  #stage .slide.nohook .name{font-size:calc(var(--u)*8)}
-  #stage .slide .name{position:absolute;right:calc(var(--u)*6);left:auto;bottom:calc(var(--u)*20.5);width:calc(var(--u)*54);text-align:right;font-size:calc(var(--u)*6.8);margin:0;line-height:1.1}
-  #stage .slide .desc{position:absolute;right:calc(var(--u)*6);left:auto;bottom:calc(var(--u)*11.4);width:calc(var(--u)*46);text-align:right;font-size:calc(var(--u)*2.5);line-height:1.5;margin:0;max-width:none}
-  #stage .slide .acts{position:absolute;left:calc(var(--u)*6);right:auto;bottom:calc(var(--u)*11.2);top:auto;width:auto;margin:0;justify-content:flex-start}
-  #stage .slide.flip .name,#stage .slide.flip .desc{right:auto;left:calc(var(--u)*6);text-align:left}
-  #stage .slide.flip .acts{left:auto;right:calc(var(--u)*6)}
-  #stage .slide .price,#stage .slide.flip .price{top:calc(var(--ct) + calc(var(--u)*21));width:calc(var(--u)*17);height:calc(var(--u)*17)}
-  #stage .slide .price{left:calc(var(--cl) + calc(var(--u)*7));right:auto;--rot:-8deg}
-  #stage .slide.flip .price{left:auto;right:calc(var(--cl) + calc(var(--u)*7));--rot:8deg}
-  /* التكوين المركزي: الاسم والوصف والزر بالنص */
-  #stage .slide.v-center .name,#stage .slide.v-center .desc,#stage .slide.v-center .acts,
-  #stage .slide.v-center.flip .name,#stage .slide.v-center.flip .desc,#stage .slide.v-center.flip .acts{left:calc(var(--u)*20);right:calc(var(--u)*20);width:auto;text-align:center}
-  #stage .slide.v-center .name{bottom:calc(var(--u)*23);font-size:calc(var(--u)*7.4)}
-  #stage .slide.v-center .desc{bottom:calc(var(--u)*16.6)}
-  #stage .slide.v-center .acts,#stage .slide.v-center.flip .acts{bottom:calc(var(--u)*10.8);justify-content:center;display:flex}
-  #stage .slide.v-center .price{top:calc(var(--ct) + calc(var(--u)*24))}
+  #stage .slide{--b:calc((100 - var(--iw,50)) / 2 * var(--u));--W:max(calc(var(--u)*18),calc(var(--b) - var(--u)*3.5))}
+  #stage .slide .photo{-webkit-mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent);mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent)}
+  #stage .slide .copy,#stage .slide.flip .copy{top:var(--ct);height:calc(var(--u)*56.25);width:var(--W);padding:calc(var(--u)*9) 0 calc(var(--u)*10);box-sizing:border-box;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;right:calc(var(--cl) + calc(var(--u)*2));left:auto}
+  #stage .slide.flip .copy{right:auto;left:calc(var(--cl) + calc(var(--u)*2))}
+  #stage .slide .badge{position:static;justify-content:center;font-size:calc(var(--u)*2.2)}
+  #stage .slide .badge::after{content:"";width:calc(var(--u)*3);height:calc(var(--u)*.2);background:var(--hl);border-radius:calc(var(--u)*9)}
+  #stage .slide .hook{position:static;font-size:clamp(calc(var(--u)*3.4),calc(var(--b) / 4.6),calc(var(--u)*6.6));line-height:1.22;margin:calc(var(--u)*.6) 0;text-align:center}
+  #stage .slide .name,#stage .slide.flip .name,#stage .slide.v-center .name{position:static;width:auto;text-align:center;font-size:clamp(calc(var(--u)*3.4),calc(var(--b) / 5.2),calc(var(--u)*5.8));margin:calc(var(--u)*.4) 0 calc(var(--u)*.8)}
+  #stage .slide.nohook .name{font-size:clamp(calc(var(--u)*4),calc(var(--b) / 4),calc(var(--u)*7))}
+  #stage .slide .desc,#stage .slide.flip .desc,#stage .slide.v-center .desc{position:static;width:auto;text-align:center;font-size:calc(var(--u)*2.1);line-height:1.55;margin:0}
+  #stage .slide .acts,#stage .slide.flip .acts,#stage .slide.v-center .acts{position:absolute;top:calc(var(--u)*33);right:auto;width:var(--W);margin:0;display:flex;justify-content:center;flex-wrap:wrap;gap:calc(var(--u)*1.2);
+    left:calc((var(--b) + var(--W)) / 2 - calc(var(--u)*98))}
+  #stage .slide.flip .acts{left:calc(calc(var(--u)*98) - (var(--b) + var(--W)) / 2);right:auto}
+  #stage .slide .price,#stage .slide.flip .price,#stage .slide.v-center .price,#stage .slide.v-tray .price,#stage .slide.v-arch .price{top:calc(var(--ct) + calc(var(--u)*15));width:calc(var(--u)*17);height:calc(var(--u)*17);--rot:-8deg;
+    left:calc(var(--cl) + (var(--b) - calc(var(--u)*17)) / 2);right:auto}
+  #stage .slide.flip .price,#stage .slide.flip.v-center .price,#stage .slide.flip.v-tray .price,#stage .slide.flip.v-arch .price{left:auto;right:calc(var(--cl) + (var(--b) - calc(var(--u)*17)) / 2);--rot:8deg}
+}
+@media (orientation:portrait){
+  #stage .slide .photo{object-position:50% 0}
+  #stage .slide .vig,#stage .slide.flip .vig{background:linear-gradient(0deg,rgba(8,4,2,.95) 0,rgba(8,4,2,.8) 34%,rgba(8,4,2,.2) 58%,transparent 70%),linear-gradient(180deg,rgba(0,0,0,.5),transparent 20%)}
 }

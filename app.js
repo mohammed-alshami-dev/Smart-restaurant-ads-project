@@ -170,11 +170,20 @@
     var amb = el.querySelector('.amb');
     img.decoding = 'async';
     img.onerror = function () { el.classList.add('no-img'); };
-    img.src = ad.image || '';
-    if (ad.focus) img.style.objectPosition = ad.focus;
+    img.onload = function () { el._ar = img.naturalWidth / img.naturalHeight; fitSlide(el); };
+    img.src = amb.src = ad.image || '';
     img.alt = ad.name || '';
     return el;
   }
+
+  // نحسب عرض الصورة الظاهر (بالوحدات) حتى يتوزع الكلام على جانبيها على أي شاشة
+  function fitSlide(el) {
+    if (!el || !el._ar) return;
+    var w = window.innerWidth, h = window.innerHeight, u = Math.min(w / 100, h / 56.25);
+    var iw = Math.min(100, Math.min(w, h * el._ar) / u);
+    el.style.setProperty('--iw', iw.toFixed(2));
+  }
+  window.addEventListener('resize', function () { var s = document.querySelector('.slide.show'); if (s) fitSlide(s); });
 
   function show(i) {
     if (!playlist.length) return;
