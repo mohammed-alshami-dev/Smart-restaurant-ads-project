@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة تحكم الإعلانات</title>
+<style>
+@font-face{font-family:Almarai;src:url(fonts/almarai-400-arabic.woff2) format("woff2");font-weight:400;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Almarai;src:url(fonts/almarai-400-latin.woff2) format("woff2");font-weight:400;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Almarai;src:url(fonts/almarai-700-arabic.woff2) format("woff2");font-weight:700;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Almarai;src:url(fonts/almarai-700-latin.woff2) format("woff2");font-weight:700;unicode-range:U+0000-00FF,U+2000-206F}
+:root{--bg:#f6f3ee;--card:#fff;--ink:#1f1a16;--muted:#7a6f66;--line:#e7e0d6;--acc:#d9822b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Almarai,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:3;background:#1f1a16;color:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 20px}
+header h1{font-size:18px;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:8px 14px;cursor:pointer;background:#fff;color:#1f1a16;text-decoration:none;font-size:14px}
+.primary{background:var(--acc);color:#fff}
+.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3)}
+main{max-width:1100px;margin:auto;padding:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:18px}
+.panel h2{font-size:16px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);font-weight:600}
+input,textarea,select{width:100%;min-width:0;font:inherit;font-size:15px;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}
+textarea{resize:vertical;min-height:64px}
+.slot-title{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px}
+.slot-title h3{margin:0;font-size:17px}
+.ads{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.ad{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.ad .thumb{position:relative;height:150px;display:grid;place-items:center;background:#1a1410}
+.ad .thumb img{max-height:130px;max-width:80%}
+.ad .thumb .up{position:absolute;bottom:8px;left:8px;font-size:12px;padding:5px 10px}
+.ad .body{padding:12px;display:grid;gap:8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row3{display:grid;grid-template-columns:1fr 1fr 70px;gap:8px}
+.ad footer{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-top:1px solid var(--line);gap:8px}
+.ai{background:#f1e9ff;color:#5b21b6}
+.del{background:#fde8e8;color:#b91c1c}
+.switch{flex-direction:row;align-items:center;gap:6px}
+.switch input{width:auto}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1f1a16;color:#fff;padding:10px 18px;border-radius:12px;opacity:0;transition:.3s;pointer-events:none;font-weight:700}
+.toast.on{opacity:1}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+details summary{cursor:pointer;font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <h1>لوحة تحكم الإعلانات</h1>
+  <div class="actions">
+    <button class="primary" id="save">حفظ وتطبيق على الشاشة</button>
+    <a class="btn ghost" href="index.html" target="_blank">فتح الشاشة</a>
+    <button class="ghost" id="export">تصدير ads.json</button>
+    <label class="btn ghost" style="flex-direction:row;color:#fff">استيراد<input type="file" id="import" accept="application/json" hidden></label>
+    <button class="ghost" id="reset">الرجوع لملف ads.json</button>
+  </div>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>بيانات المطعم والعرض</h2>
+    <div class="grid">
+      <label>اسم المطعم<input id="brandName"></label>
+      <label>الوصف<input id="brandTagline"></label>
+      <label>العملة<input id="currency"></label>
+      <label>مدة الإعلان (ثانية)<input id="duration" type="number" min="3" max="60"></label>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>فترات اليوم</h2>
+    <div class="grid" id="slots"></div>
+    <p class="hint">الفترة اللي نهايتها قبل بدايتها (مثل المساء 17:00 ← 06:00) تمتد لبعد منتصف الليل.</p>
+  </section>
+
+  <section class="panel">
+    <details>
+      <summary>كتابة نص الإعلان بالذكاء الاصطناعي (اختياري)</summary>
+      <div class="grid" style="margin-top:12px">
+        <label>OpenAI API Key<input id="aiKey" type="password" placeholder="sk-..."></label>
+        <label>Model<input id="aiModel" placeholder="gpt-4o-mini"></label>
+      </div>
+      <p class="hint">للتجربة فقط: المفتاح يُحفظ على هذا الجهاز. في النظام الكامل يكون الطلب عن طريق السيرفر ولا يظهر المفتاح في المتصفح.</p>
+    </details>
+  </section>
+
+  <div id="slotsAds"></div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<template id="adTpl">
+  <article class="ad">
+    <div class="thumb"><img alt=""><label class="btn up">تغيير الصورة<input type="file" accept="image/*" hidden data-f="file"></label></div>
+    <div class="body">
+      <label>اسم المنتج<input data-f="name"></label>
+      <label>الوصف<textarea data-f="desc"></textarea></label>
+      <div class="row">
+        <label>السعر<input data-f="price" type="number" step="0.5"></label>
+        <label>السعر قبل الخصم<input data-f="oldPrice" type="number" step="0.5"></label>
+      </div>
+      <div class="row">
+        <label>الشارة<input data-f="badge" placeholder="مثال: جديد"></label>
+        <label>الفترة<select data-f="slot"></select></label>
+      </div>
+      <div class="row">
+        <label>شكل الإعلان<select data-f="layout"><option value="">تلقائي (يتبدل)</option><option value="tray">نص على جنب</option><option value="center">عنوان كبير فوق</option><option value="arch">نص تحت</option></select></label>
+        <label>جزء الصورة الظاهر<select data-f="focus"><option value="">الوسط</option><option value="50% 20%">الأعلى</option><option value="50% 80%">الأسفل</option><option value="20% 50%">اليسار</option><option value="80% 50%">اليمين</option></select></label>
+      </div>
+    </div>
+    <footer>
+      <label class="switch"><input type="checkbox" data-f="active"> ظاهر</label>
+      <div style="display:flex;gap:6px">
+        <button class="ai" data-a="ai">✨ اكتب النص</button>
+        <button class="del" data-a="del">حذف</button>
+      </div>
+    </footer>
+  </article>
+</template>
+
+<script src="admin.js"></script>
+</body>
+</html>

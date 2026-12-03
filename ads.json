@@ -1,0 +1,263 @@
+{
+  "version": 10,
+  "brand": {
+    "name": "نكهة الدار",
+    "tagline": "مطعم سعودي"
+  },
+  "currency": "ر.س",
+  "durationSec": 8,
+  "slots": [
+    {
+      "id": "morning",
+      "label": "عروض الصباح",
+      "start": "06:00",
+      "end": "11:00",
+      "theme": {
+        "bg": "#ecd0a6",
+        "acc": "#b4421e",
+        "accInk": "#fff4e2",
+        "deep": "#5a2a12",
+        "ink": "#3b1f0e",
+        "burst": "#fff8ec",
+        "burstInk": "#b4421e",
+        "pattern": "palm",
+        "hl": "#ffd48a"
+      }
+    },
+    {
+      "id": "lunch",
+      "label": "عروض الغداء",
+      "start": "11:00",
+      "end": "17:00",
+      "theme": {
+        "bg": "#a3241b",
+        "acc": "#ffc233",
+        "accInk": "#3a0f00",
+        "deep": "#4a0b08",
+        "ink": "#fff4e4",
+        "burst": "#fff4e2",
+        "burstInk": "#a3241b",
+        "pattern": "sadu"
+      }
+    },
+    {
+      "id": "evening",
+      "label": "عروض المساء",
+      "start": "17:00",
+      "end": "06:00",
+      "theme": {
+        "bg": "#1c120d",
+        "acc": "#d8a24a",
+        "accInk": "#1d1307",
+        "deep": "#080504",
+        "ink": "#f6ead6",
+        "burst": "#f6ead6",
+        "burstInk": "#1c120d",
+        "pattern": "najdi"
+      }
+    }
+  ],
+  "ads": [
+    {
+      "id": "m1",
+      "slot": "morning",
+      "name": "قهوة عربية مع تمر",
+      "desc": "قهوة سعودية بالهيل مع تمر سكري فاخر",
+      "price": 12,
+      "oldPrice": null,
+      "badge": "ضيافة الصباح",
+      "hook": "قهوتك على أصولها",
+      "image": "images/coffee.webp",
+      "layout": "arch",
+      "focus": "50% 60%"
+    },
+    {
+      "id": "m2",
+      "slot": "morning",
+      "name": "شاي كرك",
+      "desc": "شاي حليب بالهيل والزعفران على نار هادية",
+      "price": 8,
+      "oldPrice": 10,
+      "badge": "الأكثر طلباً",
+      "hook": "كرك يعدّل المزاج",
+      "image": "images/karak.webp"
+    },
+    {
+      "id": "m3",
+      "slot": "morning",
+      "name": "فطور الفول",
+      "desc": "فول مدمس مع خبز وبيض ومخلل وزيتون",
+      "price": 18,
+      "oldPrice": null,
+      "badge": "فطور الربع",
+      "hook": "فطور الربع يبدأ هنا",
+      "image": "images/ful.webp"
+    },
+    {
+      "id": "m4",
+      "slot": "morning",
+      "name": "تمر وشاهي حليب",
+      "desc": "تمر سكري القصيم مع شاهي حليب",
+      "price": 14,
+      "oldPrice": null,
+      "badge": "خفيف ولذيذ",
+      "hook": "تمر وشاهي وصباح خير",
+      "image": "images/dates.webp"
+    },
+    {
+      "id": "m5",
+      "slot": "morning",
+      "name": "هريس باللحم",
+      "desc": "هريس ناعم بالسمن البلدي واللحم",
+      "price": 22,
+      "oldPrice": 26,
+      "badge": "تراثي",
+      "hook": "هريس يدفّي الصباح",
+      "image": "images/harees.webp"
+    },
+    {
+      "id": "m6",
+      "slot": "morning",
+      "name": "مدمس بالنعناع",
+      "desc": "فول مدمس بالزيت والليمون والنعناع",
+      "price": 13,
+      "oldPrice": null,
+      "badge": "من الأصل",
+      "hook": "المدمس سيّد الفطور",
+      "image": "images/mudammas.webp"
+    },
+    {
+      "id": "l1",
+      "slot": "lunch",
+      "name": "كبسة دجاج",
+      "desc": "أرز بالبهارات مع دجاج، زبيب ومكسرات",
+      "price": 29,
+      "oldPrice": null,
+      "badge": "طبق اليوم",
+      "hook": "الكبسة تجمع الربع",
+      "image": "images/kabsa.webp"
+    },
+    {
+      "id": "l2",
+      "slot": "lunch",
+      "name": "مندي دجاج",
+      "desc": "دجاج مدخّن على أرز بسمتي بنكهة الدخان",
+      "price": 34,
+      "oldPrice": 40,
+      "badge": "الأكثر طلباً",
+      "hook": "مندي على أصوله",
+      "image": "images/mandi.webp"
+    },
+    {
+      "id": "l3",
+      "slot": "lunch",
+      "name": "مندي الحلة",
+      "desc": "دجاج وأرز مطبوخ ببخار الحلة",
+      "price": 32,
+      "oldPrice": null,
+      "badge": "جديد",
+      "hook": "من الحلة للصحن",
+      "image": "images/mandipot.webp"
+    },
+    {
+      "id": "l4",
+      "slot": "lunch",
+      "name": "مجبوس دجاج",
+      "desc": "أرز مجبوس بالبهارات الخليجية مع دجاج مشوي",
+      "price": 31,
+      "oldPrice": null,
+      "badge": "نكهة الخليج",
+      "hook": "نكهة الخليج في صحن",
+      "image": "images/machboos.webp"
+    },
+    {
+      "id": "l5",
+      "slot": "lunch",
+      "name": "سليق حجازي",
+      "desc": "أرز أبيض بالحليب والسمن مع لحم ضأن",
+      "price": 38,
+      "oldPrice": 44,
+      "badge": "من الحجاز",
+      "hook": "الحجاز في كل لقمة",
+      "image": "images/saleeghijazi.webp"
+    },
+    {
+      "id": "l6",
+      "slot": "lunch",
+      "name": "سليق دجاج",
+      "desc": "سليق كريمي مع دجاج مشوي وبصل مقرمش",
+      "price": 28,
+      "oldPrice": null,
+      "badge": "كريمي",
+      "hook": "كريمي ومشبّع",
+      "image": "images/saleegchicken.webp"
+    },
+    {
+      "id": "e1",
+      "slot": "evening",
+      "name": "كنافة",
+      "desc": "كنافة ذهبية مقرمشة بالقطر",
+      "price": 24,
+      "oldPrice": null,
+      "badge": "سخنة",
+      "hook": "حلاك الليلة كنافة",
+      "image": "images/kunafa.webp"
+    },
+    {
+      "id": "e2",
+      "slot": "evening",
+      "name": "كنافة بالجبنة",
+      "desc": "كنافة بالجبنة والفستق الحلبي",
+      "price": 27,
+      "oldPrice": 31,
+      "badge": "تمطّ مع كل لقمة",
+      "hook": "تمطّ مع كل لقمة",
+      "image": "images/kunafacheese.webp"
+    },
+    {
+      "id": "e3",
+      "slot": "evening",
+      "name": "أم علي",
+      "desc": "حلى الخبز والحليب والمكسرات من الفرن",
+      "price": 19,
+      "oldPrice": null,
+      "badge": "من الفرن",
+      "hook": "أم علي ولا أحلى",
+      "image": "images/umali.webp"
+    },
+    {
+      "id": "e4",
+      "slot": "evening",
+      "name": "مهلبية بالفستق",
+      "desc": "مهلبية ناعمة بماء الورد والفستق",
+      "price": 15,
+      "oldPrice": null,
+      "badge": "بارد ورايق",
+      "hook": "بارد ورايق",
+      "image": "images/mahalabiya.webp"
+    },
+    {
+      "id": "e5",
+      "slot": "evening",
+      "name": "بسبوسة باللوز",
+      "desc": "بسبوسة ذهبية بالقطر واللوز",
+      "price": 14,
+      "oldPrice": null,
+      "badge": "مع القهوة",
+      "hook": "حلا العصرية",
+      "image": "images/basbousa.webp"
+    },
+    {
+      "id": "e6",
+      "slot": "evening",
+      "name": "حلويات مشكلة",
+      "desc": "تشكيلة حلويات عربية بالفستق والقشطة",
+      "price": 36,
+      "oldPrice": 42,
+      "badge": "للمشاركة",
+      "hook": "سهرة الربع كاملة",
+      "image": "images/sweets.webp"
+    }
+  ],
+  "cta": "اطلب الحين!"
+}

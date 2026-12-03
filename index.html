@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16120f">
+<meta name="mobile-web-app-capable" content="yes">
+<title>شاشة الإعلانات</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="screen">
+  <main id="stage" aria-live="polite">
+    <div class="loader" id="loader"><div class="spin"></div><p>جاري تجهيز الإعلانات…</p></div>
+  </main>
+
+  <!-- طبقة الواجهة الثابتة فوق الإعلانات -->
+  <div class="hud">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark"></span><div><strong id="brandName"></strong><small id="brandTagline"></small></div></div>
+      <div class="status">
+        <span class="net" id="net" hidden>يعمل بدون إنترنت</span>
+        <span class="slot-pill" id="slotLabel"></span>
+        <time id="clock"></time>
+      </div>
+    </header>
+
+    <div class="countdown" id="countdown">
+      <span class="cd-label">ينتهي العرض خلال</span>
+      <time class="cd-time" dir="ltr">--:--:--</time>
+    </div>
+
+    <div class="rail" id="rail"></div>
+  </div>
+
+  <template id="slideTpl">
+    <section class="slide">
+      <div class="bgfx"></div>
+      <div class="vig"></div>
+      <div class="giant" aria-hidden="true"></div>
+
+      <div class="photo-box">
+        <div class="tray"><div class="frame"><img class="amb" alt=""><img class="photo" alt=""></div></div>
+        <i class="ring"></i>
+      </div>
+
+      <div class="copy">
+        <span class="badge"></span>
+        <h2 class="hook"></h2>
+        <h1 class="name"></h1>
+        <p class="desc"></p>
+        <div class="acts"><span class="save"></span><span class="cta"></span></div>
+      </div>
+
+      <div class="price">
+        <svg class="burst" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.00,0.00 56.05,7.93 64.09,2.03 67.66,11.34 77.03,7.94 77.83,17.88 87.79,17.26 85.75,27.02 95.48,29.23 90.78,38.03 99.49,42.88 92.50,50.00 99.49,57.12 90.78,61.97 95.48,70.77 85.75,72.98 87.79,82.74 77.83,82.12 77.03,92.06 67.66,88.66 64.09,97.97 56.05,92.07 50.00,100.00 43.95,92.07 35.91,97.97 32.34,88.66 22.97,92.06 22.17,82.12 12.21,82.74 14.25,72.98 4.52,70.77 9.22,61.97 0.51,57.12 7.50,50.00 0.51,42.88 9.22,38.03 4.52,29.23 14.25,27.02 12.21,17.26 22.17,17.88 22.97,7.94 32.34,11.34 35.91,2.03 43.95,7.93"/></svg>
+        <div class="now"><b class="amount"></b></div>
+        <span class="cur"></span>
+        <s class="old"></s>
+      </div>
+
+      <div class="progress"><i></i></div>
+    </section>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
