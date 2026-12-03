@@ -228,3 +228,12 @@ body.screen{cursor:none;user-select:none}
   .rail{bottom:calc(var(--ct) + calc(var(--u)*3))}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== أداء: تخفيف الرسم على الشاشات الضعيفة ===== */
+.photo{filter:none;will-change:transform;backface-visibility:hidden}
+.slide{text-shadow:0 calc(var(--u)*.1) calc(var(--u)*.35) rgba(0,0,0,.55);contain:layout paint;transform:translateZ(0)}
+.hook{text-shadow:0 calc(var(--u)*.15) calc(var(--u)*.4) rgba(0,0,0,.6)}
+.burst{filter:none}
+.slide.show .burst{animation:none}
+.slide.show .photo-box{animation-duration:.6s}
+@media (prefers-reduced-motion:reduce){.photo{will-change:auto}}

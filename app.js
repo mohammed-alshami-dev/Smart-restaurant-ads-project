@@ -168,6 +168,7 @@
     el.querySelector('.old').textContent = ad.oldPrice ? formatPrice(ad.oldPrice) : '';
     var img = el.querySelector('.photo');
     var amb = el.querySelector('.amb');
+    img.decoding = 'async';
     img.onerror = function () { el.classList.add('no-img'); };
     // صور عمودية أو مربعة تظهر كاملة بدل ما تنقص كثير
     img.onload = function () { if (img.naturalHeight && img.naturalWidth / img.naturalHeight < 1.28) el.classList.add('fit'); };
