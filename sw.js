@@ -1,7 +1,7 @@
 /* يخلي الشاشة تكمل عرض حتى لو انقطع النت.
  * ads.json من الشبكة أولاً عشان توصل التحديثات، والباقي من الكاش مع تحديث بالخلفية.
  */
-var CACHE = 'ads-screen-v26';
+var CACHE = 'ads-screen-v27';
 var PRECACHE = [
   './', 'index.html', 'styles.css', 'app.js', 'ads.json', 'manifest.json',
   'admin.html', 'admin.js', 'icon.svg',

@@ -262,6 +262,9 @@ body.screen{cursor:none;user-select:none}
     left:calc(var(--cl) + (var(--b) - calc(var(--u)*17)) / 2);right:auto}
   #stage .slide.flip .price,#stage .slide.flip.v-center .price,#stage .slide.flip.v-tray .price,#stage .slide.flip.v-arch .price{left:auto;right:calc(var(--cl) + (var(--b) - calc(var(--u)*17)) / 2);--rot:8deg}
 }
+@media (orientation:landscape){
+  #stage .slide .cta,#stage .slide .save{white-space:nowrap;font-size:clamp(calc(var(--u)*1.5),calc(var(--b) / 11),calc(var(--u)*2.4));padding-left:clamp(calc(var(--u)*1),calc(var(--b) / 9),calc(var(--u)*3));padding-right:clamp(calc(var(--u)*1),calc(var(--b) / 9),calc(var(--u)*3))}
+}
 @media (orientation:portrait){
   #stage .slide .photo{object-position:50% 0}
   #stage .slide .vig,#stage .slide.flip .vig{background:linear-gradient(0deg,rgba(8,4,2,.95) 0,rgba(8,4,2,.8) 34%,rgba(8,4,2,.2) 58%,transparent 70%),linear-gradient(180deg,rgba(0,0,0,.5),transparent 20%)}
