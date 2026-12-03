@@ -69,7 +69,7 @@
       "hook": "قهوتك على أصولها",
       "image": "images/coffee.webp",
       "layout": "arch",
-      "focus": "50% 60%"
+      "focus": "50% 70%"
     },
     {
       "id": "m2",
@@ -80,7 +80,8 @@
       "oldPrice": 10,
       "badge": "الأكثر طلباً",
       "hook": "كرك يعدّل المزاج",
-      "image": "images/karak.webp"
+      "image": "images/karak.webp",
+      "focus": "50% 27%"
     },
     {
       "id": "m3",
@@ -91,7 +92,8 @@
       "oldPrice": null,
       "badge": "فطور الربع",
       "hook": "فطور الربع يبدأ هنا",
-      "image": "images/ful.webp"
+      "image": "images/ful.webp",
+      "focus": "50% 38%"
     },
     {
       "id": "m4",
@@ -102,7 +104,8 @@
       "oldPrice": null,
       "badge": "خفيف ولذيذ",
       "hook": "تمر وشاهي وصباح خير",
-      "image": "images/dates.webp"
+      "image": "images/dates.webp",
+      "focus": "50% 70%"
     },
     {
       "id": "m5",
@@ -113,7 +116,8 @@
       "oldPrice": 26,
       "badge": "تراثي",
       "hook": "هريس يدفّي الصباح",
-      "image": "images/harees.webp"
+      "image": "images/harees.webp",
+      "focus": "50% 86%"
     },
     {
       "id": "m6",
@@ -124,7 +128,8 @@
       "oldPrice": null,
       "badge": "من الأصل",
       "hook": "المدمس سيّد الفطور",
-      "image": "images/mudammas.webp"
+      "image": "images/mudammas.webp",
+      "focus": "50% 50%"
     },
     {
       "id": "l1",
@@ -135,7 +140,8 @@
       "oldPrice": null,
       "badge": "طبق اليوم",
       "hook": "الكبسة تجمع الربع",
-      "image": "images/kabsa.webp"
+      "image": "images/kabsa.webp",
+      "focus": "50% 57%"
     },
     {
       "id": "l2",
@@ -146,7 +152,8 @@
       "oldPrice": 40,
       "badge": "الأكثر طلباً",
       "hook": "مندي على أصوله",
-      "image": "images/mandi.webp"
+      "image": "images/mandi.webp",
+      "focus": "50% 50%"
     },
     {
       "id": "l3",
@@ -157,7 +164,8 @@
       "oldPrice": null,
       "badge": "جديد",
       "hook": "من الحلة للصحن",
-      "image": "images/mandipot.webp"
+      "image": "images/mandipot.webp",
+      "focus": "50% 50%"
     },
     {
       "id": "l4",
@@ -168,7 +176,8 @@
       "oldPrice": null,
       "badge": "نكهة الخليج",
       "hook": "نكهة الخليج في صحن",
-      "image": "images/machboos.webp"
+      "image": "images/machboos.webp",
+      "focus": "50% 64%"
     },
     {
       "id": "l5",
@@ -179,7 +188,8 @@
       "oldPrice": 44,
       "badge": "من الحجاز",
       "hook": "الحجاز في كل لقمة",
-      "image": "images/saleeghijazi.webp"
+      "image": "images/saleeghijazi.webp",
+      "focus": "50% 47%"
     },
     {
       "id": "l6",
@@ -190,7 +200,8 @@
       "oldPrice": null,
       "badge": "كريمي",
       "hook": "كريمي ومشبّع",
-      "image": "images/saleegchicken.webp"
+      "image": "images/saleegchicken.webp",
+      "focus": "50% 50%"
     },
     {
       "id": "e1",
@@ -201,7 +212,8 @@
       "oldPrice": null,
       "badge": "سخنة",
       "hook": "حلاك الليلة كنافة",
-      "image": "images/kunafa.webp"
+      "image": "images/kunafa.webp",
+      "focus": "50% 71%"
     },
     {
       "id": "e2",
@@ -212,7 +224,8 @@
       "oldPrice": 31,
       "badge": "تمطّ مع كل لقمة",
       "hook": "تمطّ مع كل لقمة",
-      "image": "images/kunafacheese.webp"
+      "image": "images/kunafacheese.webp",
+      "focus": "50% 64%"
     },
     {
       "id": "e3",
@@ -223,7 +236,8 @@
       "oldPrice": null,
       "badge": "من الفرن",
       "hook": "أم علي ولا أحلى",
-      "image": "images/umali.webp"
+      "image": "images/umali.webp",
+      "focus": "50% 50%"
     },
     {
       "id": "e4",
@@ -234,7 +248,8 @@
       "oldPrice": null,
       "badge": "بارد ورايق",
       "hook": "بارد ورايق",
-      "image": "images/mahalabiya.webp"
+      "image": "images/mahalabiya.webp",
+      "focus": "50% 50%"
     },
     {
       "id": "e5",
@@ -245,7 +260,8 @@
       "oldPrice": null,
       "badge": "مع القهوة",
       "hook": "حلا العصرية",
-      "image": "images/basbousa.webp"
+      "image": "images/basbousa.webp",
+      "focus": "50% 71%"
     },
     {
       "id": "e6",
@@ -256,7 +272,8 @@
       "oldPrice": 42,
       "badge": "للمشاركة",
       "hook": "سهرة الربع كاملة",
-      "image": "images/sweets.webp"
+      "image": "images/sweets.webp",
+      "focus": "50% 60%"
     }
   ],
   "cta": "اطلب الحين!"

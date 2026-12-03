@@ -237,3 +237,32 @@ body.screen{cursor:none;user-select:none}
 .slide.show .burst{animation:none}
 .slide.show .photo-box{animation-duration:.6s}
 @media (prefers-reduced-motion:reduce){.photo{will-change:auto}}
+
+/* ===== شاشة عريضة: الصورة بملء الشاشة والكلام موزّع على أطرافها ===== */
+@media (orientation:landscape){
+  #stage .slide .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:none;mask-image:none;margin:0}
+  #stage .slide .amb{display:none}
+  #stage .slide .vig,#stage .slide.flip .vig{background:
+    linear-gradient(180deg,rgba(8,4,2,.72) 0,rgba(8,4,2,.35) 22%,transparent 40%),
+    linear-gradient(0deg,rgba(8,4,2,.92) 0,rgba(8,4,2,.7) 24%,rgba(8,4,2,.2) 46%,transparent 62%)}
+  #stage .slide .copy{left:var(--cl);right:auto;top:var(--ct);width:calc(var(--u)*100);height:calc(var(--u)*56.25);display:block}
+  #stage .slide .badge{position:absolute;top:calc(var(--u)*7.4);left:0;right:0;justify-content:center;font-size:calc(var(--u)*2.4)}
+  #stage .slide .badge::after{content:"";width:calc(var(--u)*4);height:calc(var(--u)*.2);background:var(--hl);border-radius:calc(var(--u)*9)}
+  #stage .slide .hook{position:absolute;top:calc(var(--u)*9.6);left:calc(var(--u)*4);right:calc(var(--u)*4);text-align:center;font-size:calc(var(--u)*9.4);line-height:1.2;margin:0;text-shadow:0 calc(var(--u)*.2) calc(var(--u)*.9) rgba(0,0,0,.75)}
+  #stage .slide.nohook .name{font-size:calc(var(--u)*8)}
+  #stage .slide .name{position:absolute;right:calc(var(--u)*6);left:auto;bottom:calc(var(--u)*20.5);width:calc(var(--u)*54);text-align:right;font-size:calc(var(--u)*6.8);margin:0;line-height:1.1}
+  #stage .slide .desc{position:absolute;right:calc(var(--u)*6);left:auto;bottom:calc(var(--u)*11.4);width:calc(var(--u)*46);text-align:right;font-size:calc(var(--u)*2.5);line-height:1.5;margin:0;max-width:none}
+  #stage .slide .acts{position:absolute;left:calc(var(--u)*6);right:auto;bottom:calc(var(--u)*11.2);top:auto;width:auto;margin:0;justify-content:flex-start}
+  #stage .slide.flip .name,#stage .slide.flip .desc{right:auto;left:calc(var(--u)*6);text-align:left}
+  #stage .slide.flip .acts{left:auto;right:calc(var(--u)*6)}
+  #stage .slide .price,#stage .slide.flip .price{top:calc(var(--ct) + calc(var(--u)*21));width:calc(var(--u)*17);height:calc(var(--u)*17)}
+  #stage .slide .price{left:calc(var(--cl) + calc(var(--u)*7));right:auto;--rot:-8deg}
+  #stage .slide.flip .price{left:auto;right:calc(var(--cl) + calc(var(--u)*7));--rot:8deg}
+  /* التكوين المركزي: الاسم والوصف والزر بالنص */
+  #stage .slide.v-center .name,#stage .slide.v-center .desc,#stage .slide.v-center .acts,
+  #stage .slide.v-center.flip .name,#stage .slide.v-center.flip .desc,#stage .slide.v-center.flip .acts{left:calc(var(--u)*20);right:calc(var(--u)*20);width:auto;text-align:center}
+  #stage .slide.v-center .name{bottom:calc(var(--u)*23);font-size:calc(var(--u)*7.4)}
+  #stage .slide.v-center .desc{bottom:calc(var(--u)*16.6)}
+  #stage .slide.v-center .acts,#stage .slide.v-center.flip .acts{bottom:calc(var(--u)*10.8);justify-content:center;display:flex}
+  #stage .slide.v-center .price{top:calc(var(--ct) + calc(var(--u)*24))}
+}

@@ -170,9 +170,7 @@
     var amb = el.querySelector('.amb');
     img.decoding = 'async';
     img.onerror = function () { el.classList.add('no-img'); };
-    // صور عمودية أو مربعة تظهر كاملة بدل ما تنقص كثير
-    img.onload = function () { if (img.naturalHeight && img.naturalWidth / img.naturalHeight < 1.28) el.classList.add('fit'); };
-    img.src = amb.src = ad.image || '';
+    img.src = ad.image || '';
     if (ad.focus) img.style.objectPosition = ad.focus;
     img.alt = ad.name || '';
     return el;
