@@ -152,7 +152,7 @@
     var want = LEGACY[ad.layout] || ad.layout;
     var layout = LAYOUTS.indexOf(want) >= 0 ? want : LAYOUTS[i % LAYOUTS.length];
     el.classList.add('v-' + layout, 'pat-' + pattern);
-    if (ad.flip === true || (ad.flip !== false && Math.floor(i / LAYOUTS.length) % 2 === 1)) el.classList.add('flip');
+    if (ad.flip === true) el.classList.add('flip');   // ثابت: ما نقلب الاتجاه تلقائياً
     if (!ad.hook) el.classList.add('nohook');
     if ((ad.name || '').length > 13) el.classList.add('long');
     el.style.setProperty('--dur', (ad.durationSec || config.durationSec || 8) + 's');
