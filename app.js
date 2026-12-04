@@ -53,13 +53,36 @@
     config = json; configKey = key;
     document.getElementById('brandName').textContent = (json.brand && json.brand.name) || '';
     document.getElementById('brandTagline').textContent = (json.brand && json.brand.tagline) || '';
-    preloadImages(json.ads || []);
+    warmed = false;
     currentSlotId = null;   // يجبر إعادة بناء قائمة العرض
     tick(true);
   }
 
-  function preloadImages(ads) {
-    ads.forEach(function (a) { var s = a.image; if (s) { var i = new Image(); i.src = s; } });
+  // صورة مصغرة صغيرة (120px) لشريط العروض بدل الصورة الكاملة
+  function thumbOf(src) {
+    return /^images\/[^\/]+\.webp$/.test(src || '') ? src.replace('images/', 'images/thumbs/') : src;
+  }
+
+  // نجهّز صورة الإعلان الجاي بس، مش كل الصور مرة وحدة
+  function preloadNext() {
+    var n = playlist[(index + 1) % playlist.length];
+    if (n && n.image) { var p = new Image(); p.decoding = 'async'; p.src = n.image; }
+  }
+
+  // بعد ما تظهر أول صورة، نخلي الـ service worker يحفظ باقي الصور للعمل بدون نت (بالخلفية وحدة وحدة)
+  var warmed = false;
+  function warmCache() {
+    if (warmed || !config || !('serviceWorker' in navigator)) return;
+    warmed = true;
+    var urls = [];
+    (config.ads || []).forEach(function (a) {
+      if (a.image && a.image.indexOf('data:') !== 0) { urls.push(a.image); var t = thumbOf(a.image); if (t !== a.image) urls.push(t); }
+    });
+    setTimeout(function () {
+      navigator.serviceWorker.ready.then(function (reg) {
+        if (reg.active) reg.active.postMessage({ type: 'warm', urls: urls });
+      }).catch(function () {});
+    }, 4000);
   }
 
   // ?time=13:30 يحرك الساعة للتجربة، لكنها تظل تمشي (عشان العداد يتحرك)
@@ -170,7 +193,8 @@
     var amb = el.querySelector('.amb');
     img.decoding = 'async';
     img.onerror = function () { el.classList.add('no-img'); };
-    img.onload = function () { el._ar = img.naturalWidth / img.naturalHeight; fitSlide(el); };
+    try { img.fetchPriority = 'high'; } catch (e) {}
+    img.onload = function () { el._ar = img.naturalWidth / img.naturalHeight; fitSlide(el); warmCache(); };
     img.src = amb.src = ad.image || '';
     img.alt = ad.name || '';
     return el;
@@ -199,20 +223,33 @@
     var prev = activeEl; activeEl = next;
     if (prev) { prev.classList.remove('show'); setTimeout(function () { prev.remove(); }, 800); }
     renderRail();
+    preloadNext();
     clearTimeout(timer);
     timer = setTimeout(function () { show(index + 1); }, (ad.durationSec || config.durationSec || 8) * 1000);
   }
 
   // شريط صور مصغرة: يوضح أي عرض شغال الآن وكم عرض باقي
+  var railKey = '';
   function renderRail() {
-    dotsEl.innerHTML = '';
-    dotsEl.classList.toggle('dots', playlist.length > 8);
-    playlist.forEach(function (a, i) {
-      var b = document.createElement('span');
-      b.className = 'th' + (i === index ? ' on' : '');
-      if (playlist.length <= 8 && a.image) { var im = document.createElement('img'); im.src = a.image; im.alt = ''; b.appendChild(im); }
-      dotsEl.appendChild(b);
-    });
+    var key = playlist.map(function (a) { return a.id + '|' + a.image; }).join(',');
+    if (key !== railKey) {
+      railKey = key;
+      dotsEl.innerHTML = '';
+      dotsEl.classList.toggle('dots', playlist.length > 8);
+      playlist.forEach(function (a) {
+        var b = document.createElement('span');
+        b.className = 'th';
+        if (playlist.length <= 8 && a.image) {
+          var im = document.createElement('img');
+          im.decoding = 'async'; im.alt = '';
+          im.onerror = function () { if (im.src.indexOf('/thumbs/') > -1) { im.onerror = null; im.src = a.image; } };
+          im.src = thumbOf(a.image);
+          b.appendChild(im);
+        }
+        dotsEl.appendChild(b);
+      });
+    }
+    Array.prototype.forEach.call(dotsEl.children, function (b, i) { b.classList.toggle('on', i === index); });
   }
 
   // الساعة وفحص الفترة، كل ثانية

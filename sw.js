@@ -1,20 +1,22 @@
 /* يخلي الشاشة تكمل عرض حتى لو انقطع النت.
- * ads.json من الشبكة أولاً عشان توصل التحديثات، والباقي من الكاش مع تحديث بالخلفية.
+ * - ملفات الواجهة (html/css/js) محفوظة من أول تشغيل، وتتحدث بالخلفية.
+ * - ads.json من الشبكة أولاً عشان توصل التحديثات.
+ * - الصور والخطوط: من الكاش مباشرة بدون ما تنزل من جديد كل مرة تظهر.
+ *   الصفحة تطلب حفظ باقي الصور بعد ما تظهر أول صورة (رسالة warm) عشان ما تزاحمها.
  */
-var CACHE = 'ads-screen-v29';
+var CACHE = 'ads-screen-v30';
 var PRECACHE = [
   './', 'index.html', 'styles.css', 'app.js', 'ads.json', 'manifest.json',
   'admin.html', 'admin.js', 'icon.svg',
   'fonts/lalezar-400-arabic.woff2', 'fonts/lalezar-400-latin.woff2',
   'fonts/almarai-400-arabic.woff2', 'fonts/almarai-400-latin.woff2',
   'fonts/almarai-700-arabic.woff2', 'fonts/almarai-700-latin.woff2',
-  'images/basbousa.webp', 'images/coffee.webp', 'images/dates.webp', 'images/ful.webp', 'images/harees.webp', 'images/kabsa.webp', 'images/karak.webp', 'images/kunafa.webp', 'images/kunafacheese.webp', 'images/machboos.webp', 'images/mahalabiya.webp', 'images/mandi.webp', 'images/mandipot.webp', 'images/mudammas.webp', 'images/saleegchicken.webp', 'images/saleeghijazi.webp', 'images/sweets.webp', 'images/umali.webp',
-  'images/doodles.svg', 'images/palm.svg', 'images/sadu-band.svg', 'images/najdi.svg', 'fonts/arefruqaa-700-arabic.woff2',
-  'images/cut/baklava.webp', 'images/cut/burger.webp', 'images/cut/cheesecake.webp', 'images/cut/chocolatecake.webp', 'images/cut/croissant.webp', 'images/cut/falafel.webp', 'images/cut/kabsa.webp', 'images/cut/kebab.webp', 'images/cut/latte.webp', 'images/cut/manakish.webp', 'images/cut/mojito.webp', 'images/cut/orangejuice.webp', 'images/cut/pancakes.webp', 'images/cut/shakshuka.webp'
+  'fonts/arefruqaa-700-arabic.woff2',
+  'images/doodles.svg', 'images/palm.svg', 'images/sadu-band.svg', 'images/najdi.svg'
 ];
 
 self.addEventListener('install', function (e) {
-  // نحفظ كل ملف لحاله: لو ملف واحد ناقص، الباقي ينحفظ ووضع بدون إنترنت يظل شغال
+  // نحفظ كل ملف لحاله: لو ملف واحد ناقص، الباقي ينحفظ
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(PRECACHE.map(function (u) { return c.add(u).catch(function () {}); }));
   }).then(function () { return self.skipWaiting(); }));
@@ -28,14 +30,30 @@ self.addEventListener('activate', function (e) {
   );
 });
 
+// الصفحة ترسل قائمة الصور: نحفظ الناقص منها وحدة وحدة بالخلفية
+self.addEventListener('message', function (e) {
+  var d = e.data || {};
+  if (d.type !== 'warm' || !d.urls) return;
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    return d.urls.reduce(function (p, u) {
+      return p.then(function () {
+        return c.match(u, { ignoreSearch: true }).then(function (hit) { return hit || c.add(u).catch(function () {}); });
+      });
+    }, Promise.resolve());
+  }));
+});
+
+var refreshed = {};   // نحدّث الصورة من الشبكة مرة وحدة بس خلال عمر الـ worker
+
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  var path = url.pathname;
 
   // ملف الإعلانات: شبكة أولاً ثم كاش
-  if (url.pathname.endsWith('/ads.json')) {
+  if (path.endsWith('/ads.json')) {
     e.respondWith(
       fetch(req).then(function (res) {
         if (res && res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put('ads.json', copy); }); }
@@ -47,7 +65,27 @@ self.addEventListener('fetch', function (e) {
     return;
   }
 
-  // الباقي: كاش أولاً مع تحديث بالخلفية. وإذا ما في كاش ولا نت نرجع الصفحة الرئيسية بدل ما نفشل
+  // الصور والخطوط: كاش أولاً، وما ننزلها من جديد مع كل ظهور
+  if (/\/(images|fonts)\//.test(path)) {
+    e.respondWith(caches.open(CACHE).then(function (c) {
+      return c.match(req, { ignoreSearch: true }).then(function (hit) {
+        var net = function () {
+          return fetch(req).then(function (res) {
+            if (res && res.ok) c.put(req, res.clone());
+            return res;
+          });
+        };
+        if (hit) {
+          if (!refreshed[path]) { refreshed[path] = 1; e.waitUntil(net().catch(function () {})); }
+          return hit;
+        }
+        return net().catch(function () { return Response.error(); });
+      });
+    }));
+    return;
+  }
+
+  // الواجهة: كاش أولاً مع تحديث بالخلفية. وإذا ما في كاش ولا نت نرجع الصفحة الرئيسية
   e.respondWith(
     caches.match(req, { ignoreSearch: true }).then(function (cached) {
       var network = fetch(req).then(function (res) {
